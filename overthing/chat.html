@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Overthinking calling</title>
+
+        <style>
+            /* Sayfanın arka planı (siyah, ortada kart) */
+            body {
+                margin: 0;
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #000;
+                font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+                color: #fff;
+            }
+
+            /* Telefon ekranı gibi kart */
+            .call-screen {
+                position: relative;
+                width: 360px;
+                height: 720px;
+                border-radius: 32px;
+                overflow: hidden;
+
+                background-image: url("overthinking.png");
+                background-size: cover;
+                background-position: center;
+            }
+
+            /* Hafif karartma (yazılar görünsün diye) */
+            .call-screen::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.25);
+            }
+
+            /* Yazı ve butonların üstte görünmesi için */
+            .content {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                padding: 40px 20px 20px;
+                box-sizing: border-box;
+            }
+
+            /* Üst kısım – isim */
+            .top-area {
+                text-align: center;
+                margin-top: 40px;
+            }
+
+            .top-area .label {
+                font-size: 14px;
+                opacity: 0.8;
+                margin-bottom: 6px;
+            }
+
+            .top-area .name {
+                font-size: 30px;
+                font-weight: 500;
+            }
+
+            /* Alt kısım – butonlar */
+            .bottom-area {
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 40px;
+
+                display: flex;
+                justify-content: space-around;
+                text-align: center;
+            }
+
+            .action {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .circle-btn {
+                width: 72px;
+                height: 72px;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 30px;
+                color: #fff;
+            }
+
+            .circle-btn.red {
+                background: #ff3b30;
+            }
+
+            .circle-btn.green {
+                background: #34c759;
+            }
+
+            .action span {
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="call-screen">
+            <div class="content">
+                <div class="top-area">
+                    <div class="label">Incoming call</div>
+                    <div class="name">Overthinking</div>
+                </div>
+
+                <div class="bottom-area">
+                    <div class="action">
+                        <div class="circle-btn red" id="declineBtn">📞</div>
+                        <span>Decline</span>
+                    </div>
+
+                    <div class="action">
+                        <div class="circle-btn green" id="acceptBtn">📞</div>
+                        <span>Accept</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            const declineBtn = document.getElementById("declineBtn");
+            const acceptBtn = document.getElementById("acceptBtn");
+
+            // Kırmızı tuş: Çağrıyı kapat
+            declineBtn.addEventListener("click", () => {
+                document.body.innerHTML = `
+            <div style="color:white; font-size:28px; text-align:center; margin-top:40vh;">
+                Call Ended
+            </div>`;
+            });
+
+            // Yeşil tuş: Konuşma ekranı aç
+            acceptBtn.addEventListener("click", () => {
+                document.body.innerHTML = `
+            <div style="color:white; font-size:24px; text-align:center; margin-top:30vh;">
+                <h2>Speak your mind...</h2>
+                <p style="opacity:0.7;">Recording started 🎙️</p>
+            </div>`;
+            });
+        </script>
+    </body>
+</html>
